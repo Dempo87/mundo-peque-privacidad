@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mundo Peque</title>
+<meta name="description" content="Mundo Peque: casi 100 juegos educativos para niños de 3 a 6 años. Con voz en español, sin anuncios y con control parental.">
+<meta property="og:title" content="Mundo Peque">
+<meta property="og:description" content="Casi 100 juegos educativos para niños de 3 a 6 años. Con voz en español, sin anuncios y con control parental.">
+<meta property="og:image" content="https://dempo87.github.io/mundo-peque-privacidad/juego/img/portada.jpg">
+<meta name="theme-color" content="#5B3FD6">
+<link rel="icon" href="img/icono.png">
+<style>
+:root{
+  --bg:#FDFCFF; --card:#FFFFFF; --fg:#23305E; --muted:#5B658F; --line:#E7E3F7;
+  --brand:#5B3FD6; --brand-2:#3C2FA8; --soft:#F1EDFF; --ok:#1E9E6A;
+  --sun:#FFB020; --pink:#F0509A; --sky:#2BA8E8; --mint:#22C3A6;
+  --shadow:0 10px 30px rgba(60,47,168,.12);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14142B; --card:#1E1E3D; --fg:#EEF0FF; --muted:#AEB4D8; --line:#33336B; --brand:#9B86FF; --brand-2:#C3B6FF; --soft:#26264F; --shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.6rem,4.5vw,2.3rem);color:var(--brand-2);margin-bottom:.4em}
+@media (prefers-color-scheme:dark){h2{color:var(--brand-2)}}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 1.6em}
+section{padding:56px 0}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--pink);margin-bottom:.5em}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#5B3FD6 0%,#7A5CF0 45%,#2BA8E8 100%);color:#fff;padding:calc(36px + env(safe-area-inset-top)) 0 64px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -90px -10%;height:140px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;margin-bottom:28px}
+.brand img{width:48px;height:48px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.hero h1{font-size:clamp(2.2rem,7vw,3.8rem);margin-bottom:.35em}
+.hero p{font-size:1.15rem;opacity:.95;max-width:34ch;margin:0 0 1.4em}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:999px;font-weight:700;font-size:.92rem}
+.soon{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:#fff;color:#3C2FA8;padding:12px 18px;border-radius:14px;font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.phones{display:flex;justify-content:center;gap:14px}
+.phones img{width:44%;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.35);border:4px solid rgba(255,255,255,.25)}
+.phones img:nth-child(2){margin-top:34px}
+
+/* numeros */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 12px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:2rem;color:var(--brand);line-height:1}
+.stat span{font-size:.88rem;color:var(--muted)}
+
+/* tarjetas */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.card .ic{font-size:1.9rem;margin-bottom:8px}
+.card h3{font-size:1.1rem;margin-bottom:.35em}
+.card p{margin:0;color:var(--muted);font-size:.97rem}
+.trust .card{border-top:5px solid var(--ok)}
+.band{background:var(--soft)}
+
+/* galeria */
+.shots{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 22px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.shots figure{margin:0;flex:0 0 min(62vw,250px);scroll-snap-align:start}
+.shots img{border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line);width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+
+/* tablas */
+.tablewrap{overflow-x:auto;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:440px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.95rem;vertical-align:top}
+th{background:var(--soft);color:var(--brand-2)}
+tr:last-child td{border-bottom:0}
+td:nth-child(2){font-weight:800;color:var(--brand);white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:9px 0 9px 34px;position:relative;border-bottom:1px dashed var(--line)}
+.list li:last-child{border-bottom:0}
+.list li::before{content:"✔";position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;font-size:.8rem;display:grid;place-items:center}
+.islas{columns:2;gap:24px;margin:0;padding-left:1.3em}
+.islas li{padding:2px 0;break-inside:avoid}
+
+.access{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.access .card.big{border:2px solid var(--brand)}
+.cta{background:linear-gradient(135deg,#F0509A,#FFB020);color:#fff;border-radius:28px;padding:36px 26px;text-align:center;box-shadow:var(--shadow)}
+.cta h2{color:#fff}
+.cta p{margin:0 auto 14px;max-width:48ch}
+footer{padding:36px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:.92rem;text-align:center}
+footer a{font-weight:700}
+.mail{user-select:all;font-weight:700}
+
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .phones{max-width:340px;margin:8px auto 0}
+  .brand{margin-bottom:14px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .two,.access{grid-template-columns:1fr}
+  .islas{columns:1}
+  section{padding:44px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="brand"><img src="img/icono.png" alt="Icono de Mundo Peque" width="48" height="48"><span>Mundo Peque</span></div>
+      <h1>Casi 100 juegos para aprender jugando</h1>
+      <p>El juego educativo para niños de 3 a 6 años. Habla en español, no hace falta saber leer y no tiene anuncios.</p>
+      <div class="badges">
+        <span class="pill">🎮 96 juegos</span>
+        <span class="pill">🗣️ Voz en español</span>
+        <span class="pill">🚫 Sin anuncios</span>
+        <span class="pill">👨‍👩‍👧 Control parental</span>
+      </div>
+      <div class="soon">📲 Próximamente en Google Play</div>
+    </div>
+    <div class="phones" aria-hidden="true">
+      <img src="img/c1.jpg" alt="" width="270" height="480">
+      <img src="img/c4.jpg" alt="" width="270" height="480">
+    </div>
+  </div>
+</header>
+
+<main>
+<section style="padding-top:8px">
+  <div class="wrap">
+    <div class="stats" role="list">
+      <div class="stat" role="listitem"><b>96</b><span>minijuegos</span></div>
+      <div class="stat" role="listitem"><b>11</b><span>mundos temáticos</span></div>
+      <div class="stat" role="listitem"><b>144</b><span>paradas de aventura</span></div>
+      <div class="stat" role="listitem"><b>+900</b><span>medallas por conseguir</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band trust" id="papas">
+  <div class="wrap">
+    <div class="eyebrow">Para papás y mamás</div>
+    <h2>Pensado para que estéis tranquilos</h2>
+    <p class="lead">Un juego infantil debería ser seguro por diseño. Esto es lo que hay, y lo que no hay, en Mundo Peque.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🚫</div><h3>Sin anuncios</h3><p>Nada de publicidad ni enlaces a otras aplicaciones mientras juegan.</p></div>
+      <div class="card"><div class="ic">🔐</div><h3>Sin cuentas ni registros</h3><p>No pide correo, ni teléfono, ni datos personales para jugar.</p></div>
+      <div class="card"><div class="ic">💾</div><h3>Los datos se quedan en el móvil</h3><p>El progreso, el nombre y los dibujos se guardan solo en el dispositivo.</p></div>
+      <div class="card"><div class="ic">⏱️</div><h3>Límite de tiempo</h3><p>Podéis fijar de 15 a 60 minutos al día. Al llegar, la app se pausa con un mensaje amable.</p></div>
+      <div class="card"><div class="ic">💧</div><h3>Descanso de la vista</h3><p>Aviso cada 10, 15 o 20 minutos para parar un momento.</p></div>
+      <div class="card"><div class="ic">🧮</div><h3>Zona solo para adultos</h3><p>Los ajustes y el panel de padres se abren resolviendo una suma sencilla.</p></div>
+    </div>
+    <div class="two" style="margin-top:34px">
+      <div>
+        <h3 style="font-size:1.35rem;margin-bottom:.5em">👨‍👩‍👧 Panel de padres</h3>
+        <ul class="list">
+          <li>Tiempo jugado hoy y días seguidos</li>
+          <li>En qué juegos va muy bien y en cuáles necesita ayuda</li>
+          <li>Lo que más practica y una sugerencia para reforzar</li>
+          <li>Palabras de inglés aprendidas, estrellas y nivel</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="font-size:1.35rem;margin-bottom:.5em">📊 Estadísticas: solo si vosotros queréis</h3>
+        <ul class="list">
+          <li>El envío de datos de uso es opcional y lo decide un adulto</li>
+          <li>Es anónimo: sin nombre, sin dibujos, sin datos personales</li>
+          <li>Se puede desactivar en cualquier momento desde Ajustes</li>
+          <li>Más detalle en la <a href="../">política de privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="capturas">
+  <div class="wrap">
+    <div class="eyebrow">Así se ve</div>
+    <h2>Colorido, claro y fácil para manos pequeñas</h2>
+    <p class="lead">Botones grandes, una mascota que acompaña y una voz que explica cada juego.</p>
+    <div class="shots" tabindex="0" aria-label="Capturas de pantalla del juego">
+      <figure><img loading="lazy" src="img/c1.jpg" alt="Menú principal con el Mundo de aventuras" width="540" height="960"></figure>
+      <figure><img loading="lazy" src="img/c2.jpg" alt="Juego de contar galletas" width="540" height="960"></figure>
+      <figure><img loading="lazy" src="img/c3.jpg" alt="Juego de rimas con voz" width="540" height="960"></figure>
+      <figure><img loading="lazy" src="img/c4.jpg" alt="Vestidor de la niña" width="540" height="960"></figure>
+      <figure><img loading="lazy" src="img/n4.jpg" alt="Vestidor del niño" width="540" height="960"></figure>
+      <figure><img loading="lazy" src="img/c5.jpg" alt="Colorear un dibujo" width="540" height="960"></figure>
+      <figure><img loading="lazy" src="img/c6.jpg" alt="Instrumentos musicales" width="540" height="960"></figure>
+      <figure><img loading="lazy" src="img/c7.jpg" alt="Juegos clásicos: damas" width="540" height="960"></figure>
+      <figure><img loading="lazy" src="img/c8.jpg" alt="Medallas y panel de logros" width="540" height="960"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="aprender">
+  <div class="wrap">
+    <div class="eyebrow">Qué aprenden</div>
+    <h2>96 juegos en 11 mundos</h2>
+    <p class="lead">Cada juego tiene 3 niveles de dificultad y un botón <b>Escuchar</b> que repite cómo se juega. Si se atascan, hay pistas visuales.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Mundo</th><th>Juegos</th><th>Qué se trabaja</th></tr></thead>
+        <tbody>
+          <tr><td>🖐️ Psicomotricidad</td><td>21</td><td>Unir puntos, trazar letras y números, enhebrar, cortar, abrochar botones</td></tr>
+          <tr><td>🎨 Artes</td><td>11</td><td>Dibujo libre, colorear, simetría, pixel art, pegatinas, crear monstruos</td></tr>
+          <tr><td>➕ Matemáticas</td><td>9</td><td>Sumas, contar, formas, la hora, monedas, mitades</td></tr>
+          <tr><td>🧠 Mentales</td><td>9</td><td>Laberintos, puzles, memoria, secuencias, busca y encuentra</td></tr>
+          <tr><td>📚 Estudios</td><td>9</td><td>Abecedario, sílabas, inglés, días, meses y estaciones</td></tr>
+          <tr><td>💛 Habilidades</td><td>9</td><td>Emociones, hábitos, seguridad, tareas del hogar</td></tr>
+          <tr><td>✨ Magia</td><td>7</td><td>Atención, memoria y trazo con hechizos y pociones</td></tr>
+          <tr><td>🔤 Fonética</td><td>7</td><td>Sonidos, rimas, palmadas de sílabas, vocales</td></tr>
+          <tr><td>🔬 Ciencias</td><td>5</td><td>Mezclar colores, flota o se hunde, imanes, los cinco sentidos</td></tr>
+          <tr><td>🎵 Música</td><td>5</td><td>Melodías, ritmos, instrumentos y canciones</td></tr>
+          <tr><td>♟️ Clásicos</td><td>4</td><td>Damas, ajedrez, parchís y ahorcado</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="extras">
+  <div class="wrap">
+    <div class="eyebrow">Para que quieran volver</div>
+    <h2>Motivación sana, sin trucos</h2>
+    <div class="grid" style="margin-top:20px">
+      <div class="card"><div class="ic">🗺️</div><h3>Mundo de aventuras</h3><p>Un camino de 144 paradas en 12 mundos, cada uno con su jefe final.</p></div>
+      <div class="card"><div class="ic">👗</div><h3>Personaje y vestidor</h3><p>Niña o niño, con 19 peinados, 27 camisetas, 16 pantalones o faldas, 14 zapatos, gorros y gafas.</p></div>
+      <div class="card"><div class="ic">🏅</div><h3>Estrellas y medallas</h3><p>Más de 900 medallas en 8 niveles, desde Bronce hasta Infinita, y rachas de días seguidos.</p></div>
+      <div class="card"><div class="ic">📖</div><h3>Cuentos y canciones</h3><p>12 cuentos y 10 canciones narradas, con instrumentos que acompañan.</p></div>
+      <div class="card"><div class="ic">🎁</div><h3>Pegatinas y fondos</h3><p>68 pegatinas en 9 colecciones, regalo diario y 7 fondos para elegir.</p></div>
+      <div class="card"><div class="ic">🎹</div><h3>Música</h3><p>Música de fondo que se puede apagar y 6 instrumentos para tocar.</p></div>
+    </div>
+    <h3 style="font-size:1.3rem;margin:36px 0 10px">Las 12 islas de la aventura</h3>
+    <ol class="islas">
+      <li>🏝️ Isla Colorín</li><li>🌲 Bosque de los Números</li><li>⛰️ Montaña de las Letras</li>
+      <li>🌊 Mar de los Descubrimientos</li><li>🏡 Pueblo de las Habilidades</li><li>🏰 Castillo Mágico</li>
+      <li>🏙️ Ciudad de las Máquinas</li><li>🌷 Jardín de las Palabras</li><li>🧪 Laboratorio Loco</li>
+      <li>💖 Isla del Corazón</li><li>🧚 Bosque Encantado</li><li>🏆 Reino de los Campeones</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="voz">
+  <div class="wrap two">
+    <div>
+      <div class="eyebrow">Sin leer</div>
+      <h2>Todo habla en español</h2>
+      <p class="lead" style="margin-bottom:0">Cada juego explica en voz alta lo que hay que hacer y las opciones se leen al tocarlas. Así pueden jugar solos desde los 3 años, antes de aprender a leer.</p>
+    </div>
+    <ul class="list">
+      <li>Voz en español con velocidad ajustable</li>
+      <li>Botón Escuchar en cada juego</li>
+      <li>Una mascota que reacciona a aciertos y fallos</li>
+      <li>Vocabulario de inglés básico por temas</li>
+    </ul>
+  </div>
+</section>
+
+<section id="acceso">
+  <div class="wrap">
+    <div class="eyebrow">Cómo funciona</div>
+    <h2>Descarga gratis, sin suscripciones</h2>
+    <div class="access" style="margin-top:20px">
+      <div class="card big"><div class="ic">🎁</div><h3>Prueba gratuita</h3><p>Durante los primeros días se puede jugar a todo, sin límites y sin pagar.</p></div>
+      <div class="card"><div class="ic">🔓</div><h3>Pago único opcional</h3><p>Después queda libre una parte del juego. Para desbloquear el resto hay un único pago, sin suscripción y sin anuncios.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <h2>Mundo Peque llega pronto a Google Play</h2>
+      <p>Estamos en la recta final de las pruebas con familias. Si tienes dudas o quieres contarnos algo, escríbenos.</p>
+      <p class="mail">cmcontenidomultimedia@gmail.com</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="../">Política de privacidad</a> · Mundo Peque, juego educativo para niños de 3 a 6 años</p>
+    <p>Google Play es una marca de Google LLC.</p>
+  </div>
+</footer>
+
+</body>
+</html>
